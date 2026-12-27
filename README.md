@@ -1,4 +1,3 @@
-[Uploading README.md…]()
 # Wi-Fi Obstacle-Avoiding Robot Car (ESP32-S3)
 
 A small 4-wheel robot car that makes its own Wi-Fi network and serves a phone control page. It measures distance with an ultrasonic sensor and has an automatic obstacle-avoidance mode. Built from scratch on a breadboard as a hardware learning project.
