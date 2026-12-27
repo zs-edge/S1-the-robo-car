@@ -1,9 +1,9 @@
-[README.md](https://github.com/user-attachments/files/36901788/README.md)
+[README.md](https://github.com/user-attachments/files/36901872/README.md)
 # Wi-Fi Obstacle-Avoiding Robot Car (ESP32-S3)
 
 A small 4-wheel robot car that makes its own Wi-Fi network and serves a phone control page. It measures distance with an ultrasonic sensor and has an automatic obstacle-avoidance mode. Built from scratch on a breadboard as a hardware learning project.
 
-![Chassis with ESP32 mounted](images/01-chassis.jpg)
+![Chassis with ESP32 mounted](robot-car/images/01-chassis.jpg)
 
 ## Status
 
@@ -13,18 +13,18 @@ A small 4-wheel robot car that makes its own Wi-Fi network and serves a phone co
 | Ultrasonic distance shown live on the page | Working |
 | Manual driving, turning and speed control from the phone | Working |
 | Motor driver, both channels | Working after a solder repair, see [The big fault](#the-big-fault-a-dead-channel-that-was-not-dead) |
-| Auto obstacle-avoidance mode | Working: stops, reverses and turns away from obstacles, see [clip](media/auto-mode.mp4) |
+| Auto obstacle-avoidance mode | Working: stops, reverses and turns away from obstacles, see [clip](robot-car/media/auto-mode.mp4) |
 | Security of the control channel | Attacked, then fixed with a secret-key lock and re-tested, see [Security testing](#security-testing) |
 
-![First drive on the floor](images/12-first-drive.jpg)
+![First drive on the floor](robot-car/images/12-first-drive.jpg)
 
-[Short clip of the first drive](media/first-drive.mp4) (no sound, car on USB power for the ESP32 and batteries for the motors).
+[Short clip of the first drive](robot-car/media/first-drive.mp4) (no sound, car on USB power for the ESP32 and batteries for the motors).
 
-In the auto mode [clip](media/auto-mode.mp4) the car drives around the room by itself and turns away from obstacles as it gets close to them. That is the code doing its job: when the sensor reads under 20 cm it stops, reverses briefly, turns, and carries on.
+In the auto mode [clip](robot-car/media/auto-mode.mp4) the car drives around the room by itself and turns away from obstacles as it gets close to them. That is the code doing its job: when the sensor reads under 20 cm it stops, reverses briefly, turns, and carries on.
 
 Both clips were filmed before the motor driver was repaired, so the car is running on the temporary wiring described in [The big fault](#the-big-fault-a-dead-channel-that-was-not-dead).
 
-![Auto mode running](images/13-auto-mode.jpg)
+![Auto mode running](robot-car/images/13-auto-mode.jpg)
 
 ## How it works
 
@@ -34,7 +34,7 @@ Both clips were filmed before the motor driver was repaired, so the car is runni
 4. **Failsafe:** if no command arrives for 500 ms the car stops, so a dropped connection cannot leave it running.
 5. **Auto mode:** drive forward; when something is closer than 20 cm, stop, reverse briefly, turn, continue.
 
-![Control page on a phone, showing 50 cm](images/06-web-page-distance.jpg)
+![Control page on a phone, showing 50 cm](robot-car/images/06-web-page-distance.jpg)
 
 ## Parts
 
@@ -49,7 +49,7 @@ Both clips were filmed before the motor driver was repaired, so the car is runni
 | 1 kΩ and 2 kΩ resistors | Voltage divider for the sensor echo pin |
 | Multimeter, soldering iron | Used heavily for debugging |
 
-![Breadboard fitted to the chassis](images/02-breadboard-on-chassis.jpg)
+![Breadboard fitted to the chassis](robot-car/images/02-breadboard-on-chassis.jpg)
 
 ## Wiring
 
@@ -75,30 +75,30 @@ Both clips were filmed before the motor driver was repaired, so the car is runni
 
 The HC-SR04 echo pin outputs 5 V, but ESP32 pins are 3.3 V only. A 1 kΩ and 2 kΩ divider brings the echo signal down to a safe level.
 
-![Resistor divider on the breadboard](images/05-voltage-divider.jpg)
+![Resistor divider on the breadboard](robot-car/images/05-voltage-divider.jpg)
 
-![Ultrasonic sensor](images/03-ultrasonic-sensor.jpg)
+![Ultrasonic sensor](robot-car/images/03-ultrasonic-sensor.jpg)
 
-![Sensor mounted at the front on its own small breadboard](images/07-sensor-mounted.jpg)
+![Sensor mounted at the front on its own small breadboard](robot-car/images/07-sensor-mounted.jpg)
 
-![First full layout on the breadboard](images/04-first-layout.jpg)
+![First full layout on the breadboard](robot-car/images/04-first-layout.jpg)
 
-![Driver close-up with its pin labels](images/09-driver-closeup.jpg)
+![Driver close-up with its pin labels](robot-car/images/09-driver-closeup.jpg)
 
-![Wiring in progress](images/08-wiring-in-progress.jpg)
+![Wiring in progress](robot-car/images/08-wiring-in-progress.jpg)
 
-![ESP32-S3 pin labels and jumpers](images/11-esp32-pins.jpg)
+![ESP32-S3 pin labels and jumpers](robot-car/images/11-esp32-pins.jpg)
 
-![Motor wiring stage](images/10-motor-wiring.jpg)
+![Motor wiring stage](robot-car/images/10-motor-wiring.jpg)
 
 ## Flashing the firmware
 
 1. Install the Arduino IDE and the ESP32 board package (version 3.0 or newer).
-2. In `firmware/robot_web_control/`, copy `secrets.h.example` to `secrets.h`. Set your own Wi-Fi password (at least 8 characters) and your own secret key.
+2. In `robot-car/firmware/robot_web_control/`, copy `secrets.h.example` to `secrets.h`. Set your own Wi-Fi password (at least 8 characters) and your own secret key.
 3. Select the ESP32-S3 board, set `BOARD_S3` to `1` in the sketch, and upload.
 4. Join `RobotCar` on your phone and open `http://192.168.4.1`. Enter your secret key once, then **hold** a button to drive.
 
-`secrets.h` is git-ignored. Never commit a real password or key.
+Never upload `secrets.h` or commit a real password or key.
 
 ## Problems and fixes
 
@@ -174,7 +174,7 @@ I re-ran all four attacks on the patched car:
 | Trigger auto mode (`/cmd?c=A`) | car self-drove | **forbidden** |
 | Takeover: send Stop while auto mode runs | car stopped dead | **forbidden**, car kept driving |
 
-![Attacker link now refused](images/14-forbidden.jpg)
+![Attacker link now refused](robot-car/images/14-forbidden.jpg)
 
 **Honest limits:** plain HTTP sends the key as readable text, so a listener on the same Wi-Fi could capture it. This is a solid extra layer, not a perfect lock; the Wi-Fi password is still the main barrier and a real product would use HTTPS. The weak Wi-Fi password used during testing has since been replaced with a new one.
 
@@ -185,13 +185,12 @@ I re-ran all four attacks on the patched car:
 ## Repo layout
 
 ```
+README.md                           this page
 robot-car/
-  README.md
-  .gitignore
-  images/                         build photos
-  media/first-drive.mp4           short clip of the first drive
-  media/auto-mode.mp4             clip of auto mode
+  images/                           build photos
+  media/first-drive.mp4             short clip of the first drive
+  media/auto-mode.mp4               clip of auto mode
   firmware/robot_web_control/
-    robot_web_control.ino         the sketch
-    secrets.h.example             copy to secrets.h, set a password and key
+    robot_web_control.ino           the sketch
+    secrets.h.example               copy to secrets.h, set a password and key
 ```
